@@ -1,16 +1,9 @@
 package com.ban.cheonil.orderRsvTmpl;
 
-import com.ban.cheonil.orderRsv.dto.OrderRsvExtRes;
-import com.ban.cheonil.orderRsvTmpl.dto.OrderRsvTmplCreateReq;
-import com.ban.cheonil.orderRsvTmpl.dto.OrderRsvTmplExtRes;
-import com.ban.cheonil.orderRsvTmpl.dto.OrderRsvTmplPatchActiveReq;
-import com.ban.cheonil.orderRsvTmpl.dto.OrderRsvTmplPatchAutoOrderReq;
-import com.ban.cheonil.orderRsvTmpl.dto.OrderRsvTmplsListParams;
-import com.ban.cheonil.orderRsvTmpl.scheduler.OrderRsvSchedulerService;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
-import lombok.RequiredArgsConstructor;
+
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -26,6 +19,16 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.ban.cheonil.orderRsv.dto.OrderRsvExtRes;
+import com.ban.cheonil.orderRsvTmpl.dto.OrderRsvTmplCreateReq;
+import com.ban.cheonil.orderRsvTmpl.dto.OrderRsvTmplExtRes;
+import com.ban.cheonil.orderRsvTmpl.dto.OrderRsvTmplPatchActiveReq;
+import com.ban.cheonil.orderRsvTmpl.dto.OrderRsvTmplPatchAutoOrderReq;
+import com.ban.cheonil.orderRsvTmpl.dto.OrderRsvTmplsListParams;
+import com.ban.cheonil.orderRsvTmpl.scheduler.OrderRsvSchedulerService;
+
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/order-rsv-tmpls")
@@ -78,8 +81,8 @@ public class OrderRsvTmplController {
   /**
    * 단건 수동 트리거 — 특정 템플릿으로 오늘 일자 예약 즉시 생성.
    *
-   * <p>스케줄러 룰 (active / day_types / start_dt / end_dt) 검증 안함 — 운영자 수동 강제. 이미 같은 (tmpl, today+rsvTime)
-   * 으로 예약 있으면 멱등 처리 (기존 결과 반환).
+   * <p>스케줄러 룰 (active / day_types / start_dt / end_dt) 검증 안함 — 운영자 수동 강제. 이미 같은 (tmpl,
+   * today+rsvTime) 으로 예약 있으면 멱등 처리 (기존 결과 반환).
    */
   @PostMapping("/{seq}/generate-rsv")
   public ResponseEntity<OrderRsvExtRes> generateRsvToday(@PathVariable Short seq) {

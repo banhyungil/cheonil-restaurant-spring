@@ -52,7 +52,8 @@ class ExpenseSchemaTest {
   @Test
   @DisplayName("같은 매장 + 같은 KST 일자 지출 → 중복 차단")
   void rejectSameStoreSameDay() {
-    expenseRepo.saveAndFlush(makeExpense((short) 1, OffsetDateTime.of(2026, 10, 5, 0, 30, 0, 0, KST)));
+    expenseRepo.saveAndFlush(
+        makeExpense((short) 1, OffsetDateTime.of(2026, 10, 5, 0, 30, 0, 0, KST)));
 
     // UTC 로는 전날(10/4 15:30Z) 과 당일(10/5 14:30Z) 이지만 KST 로는 둘 다 10/5
     assertThatThrownBy(
@@ -65,8 +66,10 @@ class ExpenseSchemaTest {
   @Test
   @DisplayName("같은 매장이라도 KST 일자가 다르면 허용")
   void allowSameStoreDifferentDay() {
-    expenseRepo.saveAndFlush(makeExpense((short) 1, OffsetDateTime.of(2026, 10, 5, 23, 30, 0, 0, KST)));
-    expenseRepo.saveAndFlush(makeExpense((short) 1, OffsetDateTime.of(2026, 10, 6, 0, 30, 0, 0, KST)));
+    expenseRepo.saveAndFlush(
+        makeExpense((short) 1, OffsetDateTime.of(2026, 10, 5, 23, 30, 0, 0, KST)));
+    expenseRepo.saveAndFlush(
+        makeExpense((short) 1, OffsetDateTime.of(2026, 10, 6, 0, 30, 0, 0, KST)));
 
     assertThat(expenseRepo.count()).isEqualTo(2);
   }

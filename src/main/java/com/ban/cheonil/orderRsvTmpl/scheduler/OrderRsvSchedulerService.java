@@ -1,23 +1,26 @@
 package com.ban.cheonil.orderRsvTmpl.scheduler;
 
-import com.ban.cheonil.orderRsvTmpl.OrderRsvTmplRepo;
-import com.ban.cheonil.orderRsvTmpl.entity.OrderRsvTmpl;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.util.List;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+
+import com.ban.cheonil.orderRsvTmpl.OrderRsvTmplRepo;
+import com.ban.cheonil.orderRsvTmpl.entity.OrderRsvTmpl;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * 예약 템플릿 스케줄러 — 시간 window 안의 활성 템플릿을 찾아 인스턴스 생성을 위임.
  *
- * <p>이 클래스 자체엔 {@code @Transactional} 없음 — 각 템플릿 처리는 {@link OrderRsvCreator} 의
- * {@code REQUIRES_NEW} 트랜잭션으로 격리됨. 한 건 실패가 나머지에 영향 X.
+ * <p>이 클래스 자체엔 {@code @Transactional} 없음 — 각 템플릿 처리는 {@link OrderRsvCreator} 의 {@code REQUIRES_NEW}
+ * 트랜잭션으로 격리됨. 한 건 실패가 나머지에 영향 X.
  */
 @Service
 @RequiredArgsConstructor

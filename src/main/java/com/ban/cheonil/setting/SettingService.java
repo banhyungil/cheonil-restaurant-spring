@@ -1,17 +1,21 @@
 package com.ban.cheonil.setting;
 
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.Map;
+
+import jakarta.persistence.EntityNotFoundException;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.ban.cheonil.setting.dto.SettingRes;
 import com.ban.cheonil.setting.entity.OperatingHours;
 import com.ban.cheonil.setting.entity.RsvScheduler;
 import com.ban.cheonil.setting.entity.Setting;
 import com.ban.cheonil.setting.entity.SettingCode;
-import jakarta.persistence.EntityNotFoundException;
-import java.time.OffsetDateTime;
-import java.util.List;
-import java.util.Map;
+
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -47,7 +51,8 @@ public class SettingService {
   }
 
   /**
-   * 예약 스케줄러 파라미터 — typed view. setting row 누락 / config 필드 누락 시 {@link RsvScheduler#DEFAULT} fallback.
+   * 예약 스케줄러 파라미터 — typed view. setting row 누락 / config 필드 누락 시 {@link RsvScheduler#DEFAULT}
+   * fallback.
    */
   public RsvScheduler getRsvScheduler() {
     return settingRepo

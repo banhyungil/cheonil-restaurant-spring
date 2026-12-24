@@ -10,8 +10,7 @@ import com.ban.cheonil.orderRsvTmpl.dto.OrderRsvTmplMenuExtRes;
 import com.ban.cheonil.orderRsvTmpl.entity.OrderRsvTmplMenu;
 import com.ban.cheonil.orderRsvTmpl.entity.OrderRsvTmplMenuId;
 
-public interface OrderRsvTmplMenuRepo
-    extends JpaRepository<OrderRsvTmplMenu, OrderRsvTmplMenuId> {
+public interface OrderRsvTmplMenuRepo extends JpaRepository<OrderRsvTmplMenu, OrderRsvTmplMenuId> {
 
   /** 여러 템플릿의 메뉴 항목 + 메뉴 정보 batch fetch. */
   @Query(

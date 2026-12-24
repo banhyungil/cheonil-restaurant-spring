@@ -2,9 +2,9 @@ package com.ban.cheonil.payment.dto;
 
 import java.time.OffsetDateTime;
 
-import com.ban.cheonil.payment.entity.PayType;
-
 import jakarta.validation.constraints.NotNull;
+
+import com.ban.cheonil.payment.entity.PayType;
 
 /**
  * 단건 결제 페이로드. 금액은 서버가 t_order.amount 에서 가져와 채움 — 클라이언트 신뢰 X.

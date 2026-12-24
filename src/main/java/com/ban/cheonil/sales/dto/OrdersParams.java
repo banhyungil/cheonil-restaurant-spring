@@ -2,9 +2,9 @@ package com.ban.cheonil.sales.dto;
 
 import java.time.LocalDate;
 
-import org.springframework.format.annotation.DateTimeFormat;
-
 import jakarta.validation.constraints.NotNull;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 /**
  * GET /sales/orders, /sales/orders/summary 파라미터.

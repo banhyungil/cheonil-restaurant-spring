@@ -15,8 +15,8 @@ import lombok.extern.slf4j.Slf4j;
 /**
  * 예약 템플릿 → 인스턴스 자동 생성 cron.
  *
- * <p>매 10분 정각 실행. 각 trigger 는 {@code [now+leadMinutes, now+leadMinutes+10min)} 범위의 rsv_time 인
- * 템플릿을 처리. 즉 각 예약 인스턴스는 rsv_time 약 leadMinutes ~ (leadMinutes+10) 분 전에 미리 생성됨.
+ * <p>매 10분 정각 실행. 각 trigger 는 {@code [now+leadMinutes, now+leadMinutes+10min)} 범위의 rsv_time 인 템플릿을
+ * 처리. 즉 각 예약 인스턴스는 rsv_time 약 leadMinutes ~ (leadMinutes+10) 분 전에 미리 생성됨.
  *
  * <p>{@code leadMinutes} 는 설정 화면(RSV_SCHEDULER)에서 조정 가능 — 매 tick 마다 최신 값 적용.
  */

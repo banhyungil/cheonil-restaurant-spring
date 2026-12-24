@@ -68,8 +68,7 @@ public class TtsController {
   /**
    * 캐시 목록 — 최근 사용순 전체. 페이지네이션 없음 (상한 200MB, 항목당 수십 KB 라 최대 수천 건 규모이고 관리 화면 전용).
    *
-   * <p>메타데이터 sidecar 가 없는 구 캐시 파일은 제외된다 — 재사용되는 시점에 {@code
-   * backfillMetaIfMissing} 로 편입된다.
+   * <p>메타데이터 sidecar 가 없는 구 캐시 파일은 제외된다 — 재사용되는 시점에 {@code backfillMetaIfMissing} 로 편입된다.
    */
   @GetMapping("/cache")
   public List<CacheEntry> cacheList() {

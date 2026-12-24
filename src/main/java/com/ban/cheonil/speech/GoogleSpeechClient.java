@@ -17,8 +17,8 @@ import org.springframework.web.client.RestTemplate;
 /**
  * Google Cloud Speech-to-Text REST 호출.
  *
- * <p>Whisper STT 가 정확도 떨어질 때 fallback 으로 사용. quota 초과는 Google 콘솔에서 cap 설정 — 초과 시 HTTP 429
- * 자동 반환되며 {@link org.springframework.web.client.HttpStatusCodeException} 로 propagate.
+ * <p>Whisper STT 가 정확도 떨어질 때 fallback 으로 사용. quota 초과는 Google 콘솔에서 cap 설정 — 초과 시 HTTP 429 자동 반환되며
+ * {@link org.springframework.web.client.HttpStatusCodeException} 로 propagate.
  *
  * <p>API key 는 헤더({@code X-Goog-Api-Key}) 로 전달 — 로그/프록시 노출 ↓.
  */
@@ -65,19 +65,19 @@ public class GoogleSpeechClient {
     if (phrases != null && !phrases.isEmpty()) {
       // boost 범위 0~20. 15 정도면 강한 bias — 매장명/메뉴는 closed-set 이라 강하게 줘도 OK.
       config.put(
-          "speechContexts",
-          List.of(Map.of("phrases", new ArrayList<>(phrases), "boost", 15.0)));
+          "speechContexts", List.of(Map.of("phrases", new ArrayList<>(phrases), "boost", 15.0)));
     }
 
     Map<String, Object> body =
         Map.of(
-            "config", config,
-            "audio", Map.of("content", Base64.getEncoder().encodeToString(audio)));
+            "config",
+            config,
+            "audio",
+            Map.of("content", Base64.getEncoder().encodeToString(audio)));
 
     @SuppressWarnings("unchecked")
     Map<String, Object> res =
-        restTemplate.postForObject(
-            GOOGLE_STT_URL, new HttpEntity<>(body, headers), Map.class);
+        restTemplate.postForObject(GOOGLE_STT_URL, new HttpEntity<>(body, headers), Map.class);
 
     return extractTranscript(res);
   }

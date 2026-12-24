@@ -135,8 +135,7 @@ class UnitServiceTest {
     saveProduct(kg.seq(), new BigDecimal[] {new BigDecimal("1.8")});
     saveProduct(l.seq(), new BigDecimal[] {});
 
-    assertThatThrownBy(
-            () -> unitService.update(kg.seq(), new UnitSaveReq("kg", false, null, null)))
+    assertThatThrownBy(() -> unitService.update(kg.seq(), new UnitSaveReq("kg", false, null, null)))
         .isInstanceOf(IllegalStateException.class);
 
     assertThat(unitService.update(l.seq(), new UnitSaveReq("L", false, null, null)).isUnitCnt())

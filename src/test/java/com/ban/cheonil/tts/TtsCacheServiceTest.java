@@ -225,7 +225,9 @@ class TtsCacheServiceTest {
 
       cache.backfillMetaIfMissing(key, "덮어쓸 문구", 1.2, 0, "voice-A");
 
-      assertThat(cache.list()).singleElement().satisfies(e -> assertThat(e.text()).isEqualTo("원래 문구"));
+      assertThat(cache.list())
+          .singleElement()
+          .satisfies(e -> assertThat(e.text()).isEqualTo("원래 문구"));
     }
 
     @Test

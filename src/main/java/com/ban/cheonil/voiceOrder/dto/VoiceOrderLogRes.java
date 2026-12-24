@@ -7,8 +7,8 @@ import com.ban.cheonil.voiceOrder.entity.VoiceOrderLog;
 /**
  * 음성 주문 로그 응답 — 운영자 페이지 표시용.
  *
- * <p>audio_path 는 보안상 직접 노출 X — 오디오 재생은 별도 endpoint ({@code
- * GET /api/voice-order-logs/{seq}/audio}) 로 stream.
+ * <p>audio_path 는 보안상 직접 노출 X — 오디오 재생은 별도 endpoint ({@code GET /api/voice-order-logs/{seq}/audio})
+ * 로 stream.
  */
 public record VoiceOrderLogRes(
     Long seq,

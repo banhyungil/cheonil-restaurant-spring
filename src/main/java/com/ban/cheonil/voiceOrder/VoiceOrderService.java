@@ -148,8 +148,10 @@ public class VoiceOrderService {
     try {
       byte[] wav = audioNormalizer.toWav16kMono(original.bytes());
       sttPayload = new AudioPayload(wav, "audio.wav", "audio/wav");
-      log.info("[voice-order] audio normalized: {} bytes → {} bytes (wav 16kHz mono)",
-          original.bytes().length, wav.length);
+      log.info(
+          "[voice-order] audio normalized: {} bytes → {} bytes (wav 16kHz mono)",
+          original.bytes().length,
+          wav.length);
     } catch (IOException e) {
       log.warn("[voice-order] audio normalize failed, using original ({})", e.getMessage());
       sttPayload = original;
@@ -164,7 +166,8 @@ public class VoiceOrderService {
           return createOrderFrom(
               r.parsed(), whisperText.get(), SpeechService.Engine.WHISPER, entry);
         }
-        log.info("[voice-order] whisper parse/validate invalid ({}), retry google", r.failure().code());
+        log.info(
+            "[voice-order] whisper parse/validate invalid ({}), retry google", r.failure().code());
       }
 
       // ─── 2차: Google ────────────────────────────────────────
@@ -172,8 +175,7 @@ public class VoiceOrderService {
       if (googleText.isPresent()) {
         ParseResult r = parseAndValidate(googleText.get());
         if (r.isValid()) {
-          return createOrderFrom(
-              r.parsed(), googleText.get(), SpeechService.Engine.GOOGLE, entry);
+          return createOrderFrom(r.parsed(), googleText.get(), SpeechService.Engine.GOOGLE, entry);
         }
         // Google parse 실패 — 양쪽 invalid 로 종결.
         log.warn(
@@ -252,7 +254,8 @@ public class VoiceOrderService {
   private Optional<String> transcribe(
       AudioPayload p, SpeechService.Engine engine, VoiceOrderLog entry) {
     try {
-      String text = speechService.transcribe(p.bytes(), p.filename(), p.contentType(), engine).text();
+      String text =
+          speechService.transcribe(p.bytes(), p.filename(), p.contentType(), engine).text();
       recordText(entry, engine, text);
       if (text == null || text.isBlank()) {
         log.info("[voice-order] {} returned empty text (audio={} bytes)", engine, p.bytes().length);
@@ -262,7 +265,10 @@ public class VoiceOrderService {
       return Optional.of(text);
     } catch (RuntimeException e) {
       log.info("[voice-order] {} STT call failed: {}", engine, e.getMessage());
-      recordText(entry, engine, "[STT failed: " + e.getClass().getSimpleName() + " " + e.getMessage() + "]");
+      recordText(
+          entry,
+          engine,
+          "[STT failed: " + e.getClass().getSimpleName() + " " + e.getMessage() + "]");
       return Optional.empty();
     }
   }

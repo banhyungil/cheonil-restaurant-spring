@@ -7,9 +7,9 @@ import jakarta.validation.constraints.Size;
 /**
  * POST /stores 생성 + PUT /stores/{seq} 전체 교체 페이로드.
  *
- * <p>{@code active} / {@code isSale} null 이면 default true, {@code isPurchase} null 이면 default false.
- * 판매처 / 구매처 중 하나 이상은 true 여야 한다. 매장 관리 UI 가 노출하지 않는 컬럼 (latitude, longitude, options) 은 update
- * 시 보존됨.
+ * <p>{@code active} / {@code isSale} null 이면 default true, {@code isPurchase} null 이면 default
+ * false. 판매처 / 구매처 중 하나 이상은 true 여야 한다. 매장 관리 UI 가 노출하지 않는 컬럼 (latitude, longitude, options) 은
+ * update 시 보존됨.
  */
 public record StoreCreateReq(
     @NotNull Short ctgSeq,

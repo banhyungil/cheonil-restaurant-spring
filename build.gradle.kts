@@ -30,6 +30,8 @@ dependencies {
     // spring-boot-flyway 명시적 의존 필요. PG 10+ 부터 flyway-database-postgresql 도 필수.
     implementation("org.springframework.boot:spring-boot-flyway")
     implementation("org.flywaydb:flyway-database-postgresql")
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
+    runtimeOnly("io.micrometer:micrometer-registry-prometheus")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
     annotationProcessor("org.projectlombok:lombok")
     testImplementation("org.springframework.boot:spring-boot-starter-test")
@@ -38,10 +40,13 @@ dependencies {
     testImplementation("org.springframework.boot:spring-boot-starter-websocket-test")
     // Spring Boot 4 — test slice 어노테이션이 도메인별 모듈로 분리됨.
     testImplementation("org.springframework.boot:spring-boot-data-jpa-test") // @DataJpaTest
-    testImplementation("org.springframework.boot:spring-boot-jdbc-test") // @AutoConfigureTestDatabase
+    testImplementation(
+        "org.springframework.boot:spring-boot-jdbc-test"
+    ) // @AutoConfigureTestDatabase
     testImplementation("org.springframework.restdocs:spring-restdocs-mockmvc")
     // Testcontainers 2.x — artifact 이름이 testcontainers-* prefix 로 변경됨
-    // (1.x: postgresql / junit-jupiter → 2.x: testcontainers-postgresql / testcontainers-junit-jupiter)
+    // (1.x: postgresql / junit-jupiter → 2.x: testcontainers-postgresql /
+    // testcontainers-junit-jupiter)
     testImplementation(platform("org.testcontainers:testcontainers-bom:2.0.4"))
     testImplementation("org.testcontainers:testcontainers-postgresql")
     testImplementation("org.testcontainers:testcontainers-junit-jupiter")

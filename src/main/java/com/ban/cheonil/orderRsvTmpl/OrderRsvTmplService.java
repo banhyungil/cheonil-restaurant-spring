@@ -154,8 +154,8 @@ public class OrderRsvTmplService {
   /**
    * 단일 템플릿 → 오늘 예약 즉시 생성 (수동 트리거).
    *
-   * <p>스케줄러 룰 (active / day_types / start_dt / end_dt) 검증 안함 — 운영자 책임. 이미 같은 (tmpl, rsvAt) 가
-   * 존재하면 멱등 처리 (기존 결과 반환).
+   * <p>스케줄러 룰 (active / day_types / start_dt / end_dt) 검증 안함 — 운영자 책임. 이미 같은 (tmpl, rsvAt) 가 존재하면
+   * 멱등 처리 (기존 결과 반환).
    *
    * @return 생성된 또는 기존 OrderRsv 의 ext aggregate
    */
@@ -218,7 +218,7 @@ public class OrderRsvTmplService {
                   m.setCnt(i.cnt());
                   return m;
                 })
-          .toList();
+            .toList();
     orderRsvTmplMenuRepo.saveAll(menus);
   }
 

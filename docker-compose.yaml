@@ -24,7 +24,7 @@ services:
       POSTGRES_DB: cheonil
     healthcheck:
       # app 컨테이너가 PG ready 까지 대기 — depends_on.condition: service_healthy 와 결합
-      test: ["CMD-SHELL", "pg_isready -U root -d cheonil"]
+      test: [ "CMD-SHELL", "pg_isready -U root -d cheonil" ]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -116,6 +116,55 @@ services:
     networks:
       - cheonil
 
+  # 시계열 DB
+  # 모니터링 데이터 저장용
+  prometheus:
+    image: prom/prometheus:v3.17.0 # 버전 고정 https://hub.docker.com/r/prom/prometheus?tag=v3.17.0
+    container_name: prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=15d # 보관 기간
+    extra_hosts: # /etc/hosts 에 domain mapping 추가
+      # Domain:IP
+      # host-gateway: 호스트의 IP 로 자동 치환됨.
+      - "host.docker.internal:host-gateway" # 컨테이너 → 호스트(Mac) 앱 접근ssss
+    restart: unless-stopped
+    networks:
+      - cheonil
+
+  # 시각화, 대시보드 도구
+  grafana:
+    image: grafana/grafana:13.3.0 # https://hub.docker.com/r/grafana/grafana?tag=13.3
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment: # https://grafana.com/docs/grafana/latest/setup-grafana/configure-docker/
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin # 최초 로그인 후 변경
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+    networks:
+      - cheonil
+
+  portainer: # https://docs.portainer.io/start/install-ce/server/docker/linux#docker-compose
+    image: portainer/portainer-ce:2.45.5
+    container_name: portainer
+    ports:
+      - 9443:9443
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    restart: unless-stopped
+
 networks:
   cheonil:
     name: cheonil
@@ -126,3 +175,7 @@ volumes:
   v-whisper-models:
   v-claude:
   v-voice-orders:
+  prometheus-data:
+  grafana-data:
+  portainer_data:
+    name: portainer_data

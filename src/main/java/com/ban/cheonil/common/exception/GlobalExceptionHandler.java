@@ -61,8 +61,8 @@ public class GlobalExceptionHandler {
   }
 
   /**
-   * 음성 주문 검증 실패 → 400. 어떤 게이트가 실패했는지 {@code code} 필드로 구분 (프론트가 TTS 멘트 분기에 사용).
-   * {@code transcribedText} / {@code parsed} 는 디버깅용으로 같이 노출.
+   * 음성 주문 검증 실패 → 400. 어떤 게이트가 실패했는지 {@code code} 필드로 구분 (프론트가 TTS 멘트 분기에 사용). {@code
+   * transcribedText} / {@code parsed} 는 디버깅용으로 같이 노출.
    */
   @ExceptionHandler(VoiceOrderValidationException.class)
   public ResponseEntity<Map<String, Object>> voiceOrderInvalid(VoiceOrderValidationException e) {

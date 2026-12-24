@@ -2,9 +2,9 @@ package com.ban.cheonil.sales.stats.dto;
 
 import java.time.LocalDate;
 
-import org.springframework.format.annotation.DateTimeFormat;
-
 import jakarta.validation.constraints.NotNull;
+
+import org.springframework.format.annotation.DateTimeFormat;
 
 /** 통계 공통 — 날짜 범위. */
 public record DateRangeParams(

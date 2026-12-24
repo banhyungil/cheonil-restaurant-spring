@@ -159,7 +159,10 @@ class ExpenseServiceTest {
         service.create(
             withLines(
                 47_000,
-                List.of(line(pork, 2, 12_000, "600"), line(pork, 1, 18_000, "1000"), line(egg, 1, 5_000, "30"))));
+                List.of(
+                    line(pork, 2, 12_000, "600"),
+                    line(pork, 1, 18_000, "1000"),
+                    line(egg, 1, 5_000, "30"))));
 
     assertThat(e.products())
         .extracting(ExpenseProductRes::prdSeq, ExpenseProductRes::cnt, ExpenseProductRes::unitCnt)
@@ -179,7 +182,8 @@ class ExpenseServiceTest {
 
     ExpenseRes updated =
         service.update(
-            e.seq(), withLines(41_000, List.of(line(pork, 3, 12_000, "600"), line(egg, 1, 5_000, null))));
+            e.seq(),
+            withLines(41_000, List.of(line(pork, 3, 12_000, "600"), line(egg, 1, 5_000, null))));
 
     assertThat(updated.products())
         .extracting(ExpenseProductRes::prdSeq, ExpenseProductRes::cnt)
@@ -197,10 +201,12 @@ class ExpenseServiceTest {
     assertThatThrownBy(
             () ->
                 service.create(
-                    withLines(1_000, List.of(line(pork, 1, 500, "600"), line(pork, 1, 500, "600.0")))))
+                    withLines(
+                        1_000, List.of(line(pork, 1, 500, "600"), line(pork, 1, 500, "600.0")))))
         .isInstanceOf(IllegalArgumentException.class);
     // 첫 호출이 같은 테스트 트랜잭션에 지출 행을 남기므로 매장 없는 지출로 확인
-    var noStore = new ExpenseSaveReq(veg, null, "장보기", 1_000, D1, null, List.of(line(9999, 1, 500, null)));
+    var noStore =
+        new ExpenseSaveReq(veg, null, "장보기", 1_000, D1, null, List.of(line(9999, 1, 500, null)));
     assertThatThrownBy(() -> service.create(noStore))
         .isInstanceOf(jakarta.persistence.EntityNotFoundException.class);
   }

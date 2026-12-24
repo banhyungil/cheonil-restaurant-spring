@@ -40,8 +40,8 @@ import lombok.RequiredArgsConstructor;
  *
  * <p>KST 는 systemDefault 대신 BUSINESS_ZONE 을 직접 쓴다 — JVM 기본 TZ 설정은 main() 에서만 적용된다.
  *
- * <p>같은 일자 + 같은 매장 지출은 하나만 둔다 (uq_expense_store_day). 서버는 자동 병합하지 않고, 프론트가 lookup 으로 기존 지출을
- * 불러와 수정하게 한다.
+ * <p>같은 일자 + 같은 매장 지출은 하나만 둔다 (uq_expense_store_day). 서버는 자동 병합하지 않고, 프론트가 lookup 으로 기존 지출을 불러와
+ * 수정하게 한다.
  */
 @Service
 @RequiredArgsConstructor
@@ -228,7 +228,8 @@ public class ExpenseService {
             .filter(c -> c.getSeq().equals(ctgSeq))
             .map(ExpenseCategory::getPath)
             .findFirst()
-            .orElseThrow(() -> new EntityNotFoundException("expense category " + ctgSeq + " not found"));
+            .orElseThrow(
+                () -> new EntityNotFoundException("expense category " + ctgSeq + " not found"));
     Set<Integer> seqs =
         all.stream()
             .filter(c -> c.getPath().equals(path) || c.getPath().startsWith(path + "."))

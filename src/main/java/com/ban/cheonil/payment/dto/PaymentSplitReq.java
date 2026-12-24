@@ -14,6 +14,4 @@ import jakarta.validation.constraints.NotNull;
  * 현재시각). 분할 행 전체 동일 적용.
  */
 public record PaymentSplitReq(
-    @NotNull Long orderSeq,
-    @NotEmpty @Valid List<PaymentSplitItem> splits,
-    OffsetDateTime payAt) {}
+    @NotNull Long orderSeq, @NotEmpty @Valid List<PaymentSplitItem> splits, OffsetDateTime payAt) {}

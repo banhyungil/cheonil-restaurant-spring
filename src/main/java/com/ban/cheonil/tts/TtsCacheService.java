@@ -29,13 +29,14 @@ import tools.jackson.databind.ObjectMapper;
 /**
  * TTS mp3 디스크 캐시.
  *
- * <p>키 = SHA-256({@code text|speed|gainDb|voice}). 파일명 {@code <hex>.mp3}. 디렉터리 총 크기 상한 도달 시 mtime 오래된
- * 순으로 evict.
+ * <p>키 = SHA-256({@code text|speed|gainDb|voice}). 파일명 {@code <hex>.mp3}. 디렉터리 총 크기 상한 도달 시 mtime
+ * 오래된 순으로 evict.
  *
  * <p>키가 단방향 해시라 파일만으로는 원문 복원이 불가능해서, 관리 화면(목록)용 메타데이터를 {@code <hex>.json} sidecar 로 함께 남긴다. mp3 를
  * 지우는 모든 경로(evict / delete / clear)는 짝 json 도 함께 지워 고아 파일을 만들지 않는다.
  *
- * <p>동시 요청 dedup 은 호출 측에서 처리(현재 미적용 — 부하 보고 결정). 캐시 자체는 atomic write (tmp → rename) 라 partial read 안전.
+ * <p>동시 요청 dedup 은 호출 측에서 처리(현재 미적용 — 부하 보고 결정). 캐시 자체는 atomic write (tmp → rename) 라 partial read
+ * 안전.
  */
 @Service
 public class TtsCacheService {
@@ -50,7 +51,8 @@ public class TtsCacheService {
   private final ObjectMapper objectMapper;
 
   public TtsCacheService(
-      @Value("${tts.cache.dir:#{systemProperties['java.io.tmpdir']}/melotts-cache}") String cacheDir,
+      @Value("${tts.cache.dir:#{systemProperties['java.io.tmpdir']}/melotts-cache}")
+          String cacheDir,
       @Value("${tts.cache.max-size-mb:200}") long maxSizeMb,
       ObjectMapper objectMapper) {
     this.cacheDir = Path.of(cacheDir);
@@ -141,11 +143,11 @@ public class TtsCacheService {
   /**
    * sidecar 가 없는 캐시 파일에 메타데이터를 뒤늦게 채운다 — 캐시 hit 경로에서 호출.
    *
-   * <p>메타데이터 도입 이전에 쌓인 mp3 는 파일명(해시)만으로는 문구를 복원할 수 없어 관리 목록에서 빠진다. 하지만 hit 시점엔 호출부가 원본
-   * 파라미터를 들고 있으므로, 그 값으로 sidecar 를 만들어 주면 재사용되는 항목부터 목록에 편입된다.
+   * <p>메타데이터 도입 이전에 쌓인 mp3 는 파일명(해시)만으로는 문구를 복원할 수 없어 관리 목록에서 빠진다. 하지만 hit 시점엔 호출부가 원본 파라미터를 들고
+   * 있으므로, 그 값으로 sidecar 를 만들어 주면 재사용되는 항목부터 목록에 편입된다.
    *
-   * <p>{@code createdAt} 은 파일 생성 시각(birth time) 으로 근사한다 — mtime 은 {@link #get} 이 hit 마다 갱신해서
-   * 쓸 수 없다. 이미 sidecar 가 있으면 no-op.
+   * <p>{@code createdAt} 은 파일 생성 시각(birth time) 으로 근사한다 — mtime 은 {@link #get} 이 hit 마다 갱신해서 쓸 수
+   * 없다. 이미 sidecar 가 있으면 no-op.
    */
   public void backfillMetaIfMissing(
       String key, String text, double speed, int gainDb, String voice) {

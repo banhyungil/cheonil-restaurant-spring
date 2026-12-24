@@ -109,8 +109,7 @@ public class ProductService {
     ProductInfo info = findOrCreateInfo(ingd.getSeq(), req.nm().trim());
 
     if (productRepo.existsByKey(info.getSeq(), unit.getSeq(), p.getSeq())) {
-      throw new IllegalStateException(
-          "이미 등록된 제품입니다: " + info.getNm() + " (" + unit.getNm() + ")");
+      throw new IllegalStateException("이미 등록된 제품입니다: " + info.getNm() + " (" + unit.getNm() + ")");
     }
     p.setPrdInfoSeq(info.getSeq());
     p.setUnitSeq(unit.getSeq());

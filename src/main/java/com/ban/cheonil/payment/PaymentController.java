@@ -49,8 +49,8 @@ public class PaymentController {
   /**
    * 결제 일괄 취소 — 주문 단위 (단건도 {@code orderSeqs: [seq]} 사용).
    *
-   * <p>POST + body 인 이유: DELETE 는 일반적으로 body 사용을 지양하며 query string 의 배열 직렬화도 클라이언트마다 다름. POST + body
-   * 가 호환성 + 분할 결제 안전성 (한 주문의 모든 row 일괄) 측면에서 더 명확.
+   * <p>POST + body 인 이유: DELETE 는 일반적으로 body 사용을 지양하며 query string 의 배열 직렬화도 클라이언트마다 다름. POST +
+   * body 가 호환성 + 분할 결제 안전성 (한 주문의 모든 row 일괄) 측면에서 더 명확.
    */
   @PostMapping("/batch-delete")
   @ResponseStatus(HttpStatus.NO_CONTENT)

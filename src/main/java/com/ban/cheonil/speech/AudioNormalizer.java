@@ -13,8 +13,8 @@ import org.springframework.stereotype.Component;
 /**
  * 임의 오디오 포맷 → WAV 16kHz mono LINEAR16 표준화.
  *
- * <p>모바일/브라우저가 보내는 컨테이너가 다양함 (webm/m4a/mp3/aac/wav 등) + MIME 메타데이터가 실제 데이터와 mismatch 인 케이스도 있음
- * (예: Android 가 m4a 를 audio/mpeg 로 표기). 정규화 한 번 거치면 Whisper/Google STT 둘 다 일관되게 인식.
+ * <p>모바일/브라우저가 보내는 컨테이너가 다양함 (webm/m4a/mp3/aac/wav 등) + MIME 메타데이터가 실제 데이터와 mismatch 인 케이스도 있음 (예:
+ * Android 가 m4a 를 audio/mpeg 로 표기). 정규화 한 번 거치면 Whisper/Google STT 둘 다 일관되게 인식.
  *
  * <p>구현: ffmpeg subprocess. stdin → stdout 파이프로 임시 파일 X.
  *

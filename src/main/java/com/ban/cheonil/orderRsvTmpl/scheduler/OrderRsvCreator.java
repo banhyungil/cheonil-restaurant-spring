@@ -1,5 +1,13 @@
 package com.ban.cheonil.orderRsvTmpl.scheduler;
 
+import java.time.Clock;
+import java.time.OffsetDateTime;
+import java.util.List;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
 import com.ban.cheonil.order.OrderService;
 import com.ban.cheonil.order.entity.Order;
 import com.ban.cheonil.orderRsv.OrderRsvMenuRepo;
@@ -12,13 +20,8 @@ import com.ban.cheonil.orderRsvTmpl.OrderRsvTmplMenuRepo;
 import com.ban.cheonil.orderRsvTmpl.OrderRsvTmplRepo;
 import com.ban.cheonil.orderRsvTmpl.entity.OrderRsvTmpl;
 import com.ban.cheonil.orderRsvTmpl.entity.OrderRsvTmplMenu;
-import java.time.Clock;
-import java.time.OffsetDateTime;
-import java.util.List;
+
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  * 한 템플릿 → 한 OrderRsv + 메뉴 항목 일체 생성을 **독립 트랜잭션**으로 처리.
@@ -95,9 +98,7 @@ public class OrderRsvCreator {
 
     // 마지막 생성 시각 업데이트 — managed entity 로 fetch 후 setter (dirty checking 으로 자동 update).
     // 외부에서 넘어온 tmpl 은 detached 일 수 있어 직접 setter 호출 시 영속성 컨텍스트 반영 안 될 수 있음.
-    tmplRepo
-        .findById(tmpl.getSeq())
-        .ifPresent(t -> t.setLastRsvGenAt(now));
+    tmplRepo.findById(tmpl.getSeq()).ifPresent(t -> t.setLastRsvGenAt(now));
 
     return true;
   }

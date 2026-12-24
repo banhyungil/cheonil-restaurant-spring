@@ -7,14 +7,13 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
-import com.ban.cheonil.orderRsvTmpl.OrderRsvTmplRepo;
-import com.ban.cheonil.orderRsvTmpl.entity.OrderRsvTmpl;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
 import java.time.ZoneId;
 import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -23,6 +22,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
+
+import com.ban.cheonil.orderRsvTmpl.OrderRsvTmplRepo;
+import com.ban.cheonil.orderRsvTmpl.entity.OrderRsvTmpl;
 
 /**
  * {@link OrderRsvSchedulerService} 단위 테스트.

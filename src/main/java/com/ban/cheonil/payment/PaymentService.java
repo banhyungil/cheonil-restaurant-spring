@@ -79,8 +79,7 @@ public class PaymentService {
     }
 
     // 모든 분할 행의 결제수단이 동일하면 분할이 아니라 단일 결제로 저장 (t_payment 1 row).
-    boolean sameType =
-        req.splits().stream().map(PaymentSplitItem::payType).distinct().count() == 1;
+    boolean sameType = req.splits().stream().map(PaymentSplitItem::payType).distinct().count() == 1;
 
     List<Payment> saved;
     if (sameType) {

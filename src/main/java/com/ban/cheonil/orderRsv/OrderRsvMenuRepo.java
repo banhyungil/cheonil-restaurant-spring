@@ -1,12 +1,14 @@
 package com.ban.cheonil.orderRsv;
 
-import com.ban.cheonil.orderRsv.dto.OrderRsvMenuExtRes;
-import com.ban.cheonil.orderRsv.entity.OrderRsvMenu;
-import com.ban.cheonil.orderRsv.entity.OrderRsvMenuId;
 import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+
+import com.ban.cheonil.orderRsv.dto.OrderRsvMenuExtRes;
+import com.ban.cheonil.orderRsv.entity.OrderRsvMenu;
+import com.ban.cheonil.orderRsv.entity.OrderRsvMenuId;
 
 public interface OrderRsvMenuRepo extends JpaRepository<OrderRsvMenu, OrderRsvMenuId> {
 
@@ -25,9 +27,7 @@ public interface OrderRsvMenuRepo extends JpaRepository<OrderRsvMenu, OrderRsvMe
           """)
   List<OrderRsvMenuExtRes> findExtsByRsvSeqs(@Param("rsvSeqs") List<Long> rsvSeqs);
 
-  /**
-   * 여러 예약 의 메뉴 목록 조회. {@code @EmbeddedId} 라 복합키 경로 (id.rsvSeq) 로 derived query 명명.
-   */
+  /** 여러 예약 의 메뉴 목록 조회. {@code @EmbeddedId} 라 복합키 경로 (id.rsvSeq) 로 derived query 명명. */
   List<OrderRsvMenu> findByIdRsvSeqIn(List<Long> rsvSeqs);
 
   /** 한 예약의 모든 메뉴 항목 삭제 (수정/삭제 시 사용). */

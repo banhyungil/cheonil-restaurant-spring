@@ -13,7 +13,8 @@ import org.springframework.data.repository.query.Param;
 import com.ban.cheonil.expense.entity.Expense;
 
 /** 지출 Repository. */
-public interface ExpenseRepo extends JpaRepository<Expense, Long>, JpaSpecificationExecutor<Expense> {
+public interface ExpenseRepo
+    extends JpaRepository<Expense, Long>, JpaSpecificationExecutor<Expense> {
 
   long countByCtgSeq(Integer ctgSeq);
 

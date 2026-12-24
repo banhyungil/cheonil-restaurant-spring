@@ -25,8 +25,8 @@ import lombok.RequiredArgsConstructor;
  * 음성 주문 로그 저장 + retention cleanup.
  *
  * <ul>
- *   <li>오디오 → {@code <baseDir>/<yyyy>/<MM>/<dd>/<uuid>.<ext>} 파일로 저장. {@link VoiceOrderLog#audioPath}
- *       에는 yyyy/MM/dd/uuid.ext 형태 상대경로 기록.
+ *   <li>오디오 → {@code <baseDir>/<yyyy>/<MM>/<dd>/<uuid>.<ext>} 파일로 저장. {@link
+ *       VoiceOrderLog#audioPath} 에는 yyyy/MM/dd/uuid.ext 형태 상대경로 기록.
  *   <li>매일 새벽 retention 일수 초과한 row 의 파일 + DB row 함께 삭제.
  * </ul>
  *

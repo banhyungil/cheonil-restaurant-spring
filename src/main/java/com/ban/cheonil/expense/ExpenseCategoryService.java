@@ -28,9 +28,7 @@ public class ExpenseCategoryService {
   private final ExpenseRepo expenseRepo;
 
   public List<ExpenseCategoryRes> findAll() {
-    return expenseCategoryRepo.findAllOrderByPath().stream()
-        .map(ExpenseCategoryRes::from)
-        .toList();
+    return expenseCategoryRepo.findAllOrderByPath().stream().map(ExpenseCategoryRes::from).toList();
   }
 
   @Transactional

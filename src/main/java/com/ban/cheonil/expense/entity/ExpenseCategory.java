@@ -23,8 +23,8 @@ public class ExpenseCategory {
   private Integer seq;
 
   /**
-   * ltree 경로 (seq 라벨). 읽기 전용 — 생성/이동은 ExpenseCategoryRepo 의 native 쿼리로만 변경한다. (JPA 가 varchar 로
-   * 바인딩해 ltree 컬럼에 쓰면 타입 오류)
+   * ltree 경로 (seq 라벨). 읽기 전용 — 생성/이동은 ExpenseCategoryRepo 의 native 쿼리로만 변경한다. (JPA 가 varchar 로 바인딩해
+   * ltree 컬럼에 쓰면 타입 오류)
    */
   @NotNull
   @JdbcTypeCode(SqlTypes.OTHER)
