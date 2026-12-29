@@ -12,6 +12,7 @@ import com.ban.cheonil.order.OrderRepo;
 import com.ban.cheonil.order.OrderService;
 import com.ban.cheonil.order.entity.Order;
 import com.ban.cheonil.order.entity.OrderStatus;
+import com.ban.cheonil.payment.dto.PaymentCorrectionAction;
 import com.ban.cheonil.payment.dto.PaymentCreateReq;
 import com.ban.cheonil.payment.dto.PaymentRes;
 import com.ban.cheonil.payment.dto.PaymentSplitItem;
@@ -115,6 +116,37 @@ public class PaymentService {
       paymentRepo.deleteAll(payments);
       orderService.revertToCookedFromPaid(orderSeq);
     }
+  }
+
+  /* =========================================================
+   * Correction
+   * ========================================================= */
+
+  /**
+   * 주문 정정(금액 변경) 에 맞춰 결제 조정.
+   *
+   * <ul>
+   *   <li>결제 없음 / 금액 동일 → 변경 없음
+   *   <li>단일 결제 → amount = 새 주문금액, vat 재계산 (payType · payAt 유지)
+   *   <li>분할 결제 → 결제 전체 삭제 + PAID → COOKED. 분할 비율 재배분 대신 재결제로 처리
+   * </ul>
+   */
+  @Transactional
+  public PaymentCorrectionAction adjustForOrderCorrection(
+      Long orderSeq, int oldAmount, int newAmount) {
+    List<Payment> payments = paymentRepo.findByOrderSeq(orderSeq);
+    if (payments.isEmpty() || oldAmount == newAmount) return PaymentCorrectionAction.NONE;
+
+    if (payments.size() == 1) {
+      Payment p = payments.getFirst();
+      p.setAmount(newAmount);
+      p.setVat(calcVat(newAmount, p.getPayType()));
+      return PaymentCorrectionAction.ADJUSTED;
+    }
+
+    paymentRepo.deleteAll(payments);
+    orderService.revertToCookedFromPaid(orderSeq);
+    return PaymentCorrectionAction.CANCELED;
   }
 
   /* =========================================================

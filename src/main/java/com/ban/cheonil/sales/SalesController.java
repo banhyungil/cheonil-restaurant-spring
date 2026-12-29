@@ -8,11 +8,15 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.ban.cheonil.order.dto.OrderCreateReq;
+import com.ban.cheonil.sales.dto.OrderCorrectRes;
 import com.ban.cheonil.sales.dto.OrderRowRes;
 import com.ban.cheonil.sales.dto.OrdersDeleteReq;
 import com.ban.cheonil.sales.dto.OrdersParams;
@@ -64,6 +68,12 @@ public class SalesController {
   @GetMapping("/orders/summary")
   public OrdersSummaryRes ordersSummary(@Valid @ModelAttribute OrdersParams params) {
     return salesService.ordersSummary(params);
+  }
+
+  /** 그리드 탭 주문 정정 — 상태 무관 전체 교체 + 결제 조정. */
+  @PutMapping("/orders/{seq}")
+  public OrderCorrectRes correctOrder(@PathVariable Long seq, @RequestBody OrderCreateReq req) {
+    return salesService.correctOrder(seq, req);
   }
 
   /** 그리드 탭 다중 삭제 — 회계 정정. */

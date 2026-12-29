@@ -223,14 +223,27 @@ public class OrderService {
    */
   @Transactional
   public OrderExtRes update(Long seq, OrderCreateReq ocReq) {
-    Order order =
-        orderRepo
-            .findById(seq)
-            .orElseThrow(() -> new EntityNotFoundException("order " + seq + " not found"));
+    Order order = getOrder(seq);
     if (order.getStatus() != OrderStatus.READY) {
       throw new IllegalStateException("READY 상태에서만 수정 가능 (현재: " + order.getStatus() + ")");
     }
+    return replaceContents(order, ocReq);
+  }
 
+  /**
+   * 주문 정정 (회계 정정) — {@link #update} 와 동일한 전체 교체지만 상태 가드 없음 (COOKED / PAID 허용).
+   *
+   * <p>결제 금액 조정은 호출자 책임 — {@code com.ban.cheonil.sales.SalesService#correctOrder} 에서
+   * {@code PaymentService#adjustForOrderCorrection} 과 함께 트랜잭션으로 묶어 사용해야 한다.
+   */
+  @Transactional
+  public OrderExtRes correct(Long seq, OrderCreateReq ocReq) {
+    return replaceContents(getOrder(seq), ocReq);
+  }
+
+  /** 매장/비고/메뉴 항목 전체 교체 + amount 재계산 + Updated 이벤트 발행. */
+  private OrderExtRes replaceContents(Order order, OrderCreateReq ocReq) {
+    Long seq = order.getSeq();
     int amount = ocReq.menus().stream().mapToInt(i -> i.price() * i.cnt()).sum();
     order.setStoreSeq(ocReq.storeSeq());
     order.setAmount(amount);
@@ -259,6 +272,12 @@ public class OrderService {
     OrderExtRes ext = assemble(List.of(order)).getFirst();
     eventPublisher.publishEvent(new OrderEvent.Updated(ext));
     return ext;
+  }
+
+  private Order getOrder(Long seq) {
+    return orderRepo
+        .findById(seq)
+        .orElseThrow(() -> new EntityNotFoundException("order " + seq + " not found"));
   }
 
   /* =========================================================

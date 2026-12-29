@@ -21,14 +21,19 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ban.cheonil.expense.ExpenseRepo;
 import com.ban.cheonil.order.OrderMenuRepo;
 import com.ban.cheonil.order.OrderRepo;
+import com.ban.cheonil.order.OrderService;
+import com.ban.cheonil.order.dto.OrderCreateReq;
 import com.ban.cheonil.order.dto.OrderMenuExtRes;
 import com.ban.cheonil.order.entity.Order;
 import com.ban.cheonil.order.entity.OrderMenu;
 import com.ban.cheonil.order.entity.OrderStatus;
 import com.ban.cheonil.order.sse.OrderEvent;
 import com.ban.cheonil.payment.PaymentRepo;
+import com.ban.cheonil.payment.PaymentService;
+import com.ban.cheonil.payment.dto.PaymentCorrectionAction;
 import com.ban.cheonil.payment.entity.PayType;
 import com.ban.cheonil.payment.entity.Payment;
+import com.ban.cheonil.sales.dto.OrderCorrectRes;
 import com.ban.cheonil.sales.dto.OrderRowRes;
 import com.ban.cheonil.sales.dto.OrdersParams;
 import com.ban.cheonil.sales.dto.OrdersSummaryRes;
@@ -65,6 +70,8 @@ public class SalesService {
   private final ExpenseRepo expenseRepo;
   private final StoreRepo storeRepo;
   private final ApplicationEventPublisher eventPublisher;
+  private final OrderService orderService;
+  private final PaymentService paymentService;
 
   /* =========================================================
    * Summary KPI — 단일 날짜 + 전일 비교
@@ -202,6 +209,28 @@ public class SalesService {
     PayMethodSummary card = aggregateBy(payments, PayType.CARD);
 
     return new OrdersSummaryRes(totalSales, totalCount, avgDailySales, avgDailyCount, cash, card);
+  }
+
+  /**
+   * 주문 정정 — 회계 정정용 수정. 상태 무관 (PAID 포함) 매장/메뉴/비고 전체 교체.
+   *
+   * <p>결제 처리는 {@link PaymentService#adjustForOrderCorrection} 정책 (단일 결제 조정 / 분할 결제 취소).
+   * 주문 교체 + 결제 조정을 한 트랜잭션으로 묶음 — 결제 조정 실패 시 주문 수정도 롤백.
+   */
+  @Transactional
+  public OrderCorrectRes correctOrder(Long seq, OrderCreateReq req) {
+    int oldAmount =
+        orderRepo
+            .findById(seq)
+            .orElseThrow(
+                () ->
+                    new jakarta.persistence.EntityNotFoundException(
+                        "order " + seq + " not found"))
+            .getAmount();
+    int newAmount = orderService.correct(seq, req).amount();
+    PaymentCorrectionAction action =
+        paymentService.adjustForOrderCorrection(seq, oldAmount, newAmount);
+    return new OrderCorrectRes(seq, action);
   }
 
   /**

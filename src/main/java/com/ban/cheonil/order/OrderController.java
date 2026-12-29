@@ -63,10 +63,10 @@ public class OrderController {
   }
 
   /** 주문 단건 — 매장/메뉴 join aggregate. */
-  // @GetMapping("/{seq}")
-  // public OrderExtRes get(@PathVariable Long seq) {
-  //     return orderService.findExtBySeq(seq);
-  // }
+  @GetMapping("/{seq}")
+  public OrderExtRes get(@PathVariable Long seq) {
+    return orderService.findExtBySeq(seq);
+  }
 
   /** 주문 상태 전이. 변경된 핵심 필드만 응답 (status, cookedAt, modAt). */
   @PatchMapping("/{seq}/status")
